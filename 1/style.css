@@ -1,0 +1,106 @@
+:root {
+  --house-width: 200px;
+  --house-height: 250px;
+
+  --wall-height: 200px;
+
+  --roof-height: 50px;
+
+  --window-size: 50px;
+
+  --door-width: 50px;
+  --door-height: 100px;
+
+  --flue-width: 20px;
+  --flue-height: 50px;
+
+  --wall-color: rgb(220, 38, 38);
+  --roof-color: rgb(61, 14, 131);
+  --window-color: rgb(218, 232, 18);
+  --door-color: rgb(0, 0, 0);
+  --flue-color: rgb(0, 189, 94);
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+
+  height: 100vh;
+}
+.house-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+
+  width: var(--house-width);
+  height: var(--house-height);
+}
+
+.roof-contaier {
+  position: relative;
+
+  height: var(--roof-height);
+  width: 100%;
+}
+
+.roof {
+  z-index: 2;
+
+  width: 0;
+  height: 0;
+
+  border-left: calc(var(--house-width) / 2) solid transparent;
+  border-right: calc(var(--house-width) / 2) solid transparent;
+  border-bottom: var(--roof-height) solid var(--roof-color);
+}
+
+.pipe {
+  position: absolute;
+  top: 0;
+  right: 50px;
+  z-index: -1;
+
+  width: var(--flue-width);
+  height: var(--flue-height);
+
+  background-color: var(--flue-color);
+}
+
+.wall-container {
+  position: relative;
+  width: 100%;
+  height: var(--wall-height);
+}
+
+.wall {
+  width: 100%;
+  height: 100%;
+
+  background-color: var(--wall-color);
+}
+
+.window {
+  position: absolute;
+  top: 50px;
+  left: 50px;
+
+  width: var(--window-size);
+  height: var(--window-size);
+
+  border-radius: 50%;
+  background-color: var(--window-color);
+}
+.door {
+  position: absolute;
+  bottom: 0;
+  left: 120px;
+
+  width: var(--door-width);
+  height: var(--door-height);
+
+  background-color: var(--door-color);
+}
